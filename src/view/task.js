@@ -1,22 +1,23 @@
-import {createElement} from '../framework/render.js'; 
+import {createElement} from '../framework/render.js';
 
-
-function createHeaderComponentTemplate() {
-    return (
-      `<li>Выучить JS</li>`
-    );
+function createTaskComponentTemplate(task) {
+  const {title} = task;
+  return `<li>${title}</li>`;
 }
 
 export default class Task {
+  constructor(task) {
+    this.task = task;
+  }
+
   getTemplate() {
-    return createHeaderComponentTemplate();
+    return createTaskComponentTemplate(this.task);
   }
 
   getElement() {
     if (!this.element) {
       this.element = createElement(this.getTemplate());
     }
-
     return this.element;
   }
 
