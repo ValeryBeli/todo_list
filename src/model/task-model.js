@@ -1,17 +1,17 @@
 import tasks from '../mock/task.js';
 
 export default class TaskModel {
-  #tasks = [];
+  #boardTasks = [];
 
   constructor() {
-    this.#tasks = tasks;
+    this.#boardTasks = tasks;
   }
 
-  getTasks() {
-    return this.#tasks;
+  get tasks() {
+    return this.#boardTasks;
   }
 
   getTasksByStatus(status) {
-    return this.#tasks.filter(task => task.status === status);
+    return this.#boardTasks.filter(task => task.status === status);
   }
 }

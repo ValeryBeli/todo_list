@@ -1,7 +1,7 @@
 import HeaderComponent from './view/header-component.js';
 import TaskAdd from './view/task-add.js';
 import Tasks from './view/tasks.js';
-import {render, RenderPosition} from './framework/render.js';
+import { render, RenderPosition } from './framework/render.js';
 import TaskModel from './model/task-model.js';
 import TasksBoardPresenter from './presenter/tasks-board-presenter.js';
 
@@ -17,7 +17,7 @@ render(new TaskAdd(), formContainer);
 render(tasksComponent, boardContainer);
 
 const tasksBoardPresenter = new TasksBoardPresenter({
-  boardContainer: tasksComponent.getElement(),
+  boardContainer: tasksComponent.element,
   taskModel: taskModel
 });
 

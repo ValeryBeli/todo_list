@@ -1,26 +1,16 @@
-import {createElement} from '../framework/render.js';
+import { AbstractComponent } from '../framework/view/abstract-component.js';
 
 function createClearBasketButtonTemplate() {
   return `
     <button class="clear_button">
-      × Очистить
+      Очистить корзину
     </button>
   `;
 }
 
-export default class ClearBasketButton {
-  getTemplate() {
+export default class ClearBasketButton extends AbstractComponent {
+  get template() {
     return createClearBasketButtonTemplate();
   }
 
-  getElement() {
-    if (!this.element) {
-      this.element = createElement(this.getTemplate());
-    }
-    return this.element;
-  }
-
-  removeElement() {
-    this.element = null;
-  }
 }

@@ -1,9 +1,8 @@
-import {createElement} from '../framework/render.js';
-import {StatusTitle} from '../const.js';
+import { AbstractComponent } from '../framework/view/abstract-component.js';
+import { StatusTitle } from '../const.js';
 
 function createTaskListComponentTemplate(status) {
   const title = StatusTitle[status];
-  
   const columnClass = getColumnClass(status);
   
   return `
@@ -24,23 +23,14 @@ function getColumnClass(status) {
   return statusToClass[status] || '';
 }
 
-export default class TaskList {
+export default class TaskList extends AbstractComponent {
   constructor(status) {
+    super(); 
     this.status = status;
   }
 
-  getTemplate() {
+  get template() {
     return createTaskListComponentTemplate(this.status);
   }
-
-  getElement() {
-    if (!this.element) {
-      this.element = createElement(this.getTemplate());
-    }
-    return this.element;
-  }
-
-  removeElement() {
-    this.element = null;
-  }
+ 
 }

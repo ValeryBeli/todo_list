@@ -1,27 +1,18 @@
-import {createElement} from '../framework/render.js';
+import { AbstractComponent } from '../framework/view/abstract-component.js';
 
-function createTaskComponentTemplate(task) {
-  const {title} = task;
+function createTaskTemplate(task) {
+  const { title } = task;
   return `<li>${title}</li>`;
 }
 
-export default class Task {
+export default class Task extends AbstractComponent {
   constructor(task) {
+    super(); 
     this.task = task;
   }
 
-  getTemplate() {
-    return createTaskComponentTemplate(this.task);
+  get template() {
+    return createTaskTemplate(this.task);
   }
-
-  getElement() {
-    if (!this.element) {
-      this.element = createElement(this.getTemplate());
-    }
-    return this.element;
-  }
-
-  removeElement() {
-    this.element = null;
-  }
+  
 }
