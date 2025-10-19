@@ -7,7 +7,7 @@ const tasks = [
   { id: '6', title: 'Протестировать программу', status: 'processing' },
   { id: '7', title: 'Закончить школу', status: 'done' },
   { id: '8', title: 'Оформить отчет', status: 'done' },
-  { id: '9', title: 'Загрузить датасет', status: 'done' }
+  { id: '9', title: 'Загрузить датасет', status: 'basket' }
 ];
 
 export default tasks;

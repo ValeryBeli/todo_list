@@ -14,11 +14,27 @@ export default class TasksBoardPresenter {
   constructor({ boardContainer, taskModel }) {
     this.#boardContainer = boardContainer;
     this.#taskModel = taskModel;
+
+    this.#taskModel.addObserver(this.#handleModelChange.bind(this));
   }
 
   init() {
     this.#boardTasks = [...this.#taskModel.tasks];
     this.#renderBoard();
+  }
+
+  createTask() {
+    const taskTitle = document.querySelector('#add-task').value.trim();
+    if (!taskTitle) {
+      return;
+    }
+
+    this.#taskModel.addTask(taskTitle);
+    document.querySelector('#add-task').value = '';
+  }
+
+  clearBasket() {
+    this.#taskModel.clearBasket();
   }
 
   #renderBoard() {
@@ -43,7 +59,7 @@ export default class TasksBoardPresenter {
     }
 
     if (status === Status.BASKET) {
-      this.#renderClearButton(taskList.element);
+      this.#renderClearButton(taskList.element, tasks.length > 0);
     }
   }
 
@@ -57,8 +73,20 @@ export default class TasksBoardPresenter {
     render(emptyTaskComponent, container);
   }
 
-  #renderClearButton(container) {
-    const clearButton = new ClearBasketButton();
+  #renderClearButton(container, hasTasks) {
+    const clearButton = new ClearBasketButton({
+      onClick: () => this.clearBasket(),
+      isDisabled: !hasTasks
+    });
     render(clearButton, container);
+  }
+
+  #clearBoard() {
+    this.#boardContainer.innerHTML = '';
+  }
+
+  #handleModelChange() {
+    this.#clearBoard();
+    this.#renderBoard();
   }
 }

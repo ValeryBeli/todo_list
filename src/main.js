@@ -12,13 +12,17 @@ const formContainer = document.querySelector('.add-task');
 const boardContainer = document.querySelector('.taskboard');
 const tasksComponent = new Tasks();
 
-render(new HeaderComponent(), bodyContainer, RenderPosition.AFTERBEGIN);
-render(new TaskAdd(), formContainer);
-render(tasksComponent, boardContainer);
-
 const tasksBoardPresenter = new TasksBoardPresenter({
   boardContainer: tasksComponent.element,
   taskModel: taskModel
 });
+
+const taskAddComponent = new TaskAdd({
+  onClick: () => tasksBoardPresenter.createTask()
+});
+
+render(new HeaderComponent(), bodyContainer, RenderPosition.AFTERBEGIN);
+render(taskAddComponent, formContainer);
+render(tasksComponent, boardContainer);
 
 tasksBoardPresenter.init();
