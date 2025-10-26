@@ -44,4 +44,27 @@ export default class TaskModel {
   _notifyObservers() {
     this.#observers.forEach((observer) => observer());
   }
+
+  updateTaskStatus(taskId, newStatus, insertPosition = null) {
+  const task = this.#boardTasks.find(task => task.id === taskId);
+  if (!task) return;
+
+  this.#boardTasks = this.#boardTasks.filter(t => t.id !== taskId);
+
+  task.status = newStatus;
+
+  if (insertPosition && insertPosition.type === 'before') {
+    const targetIndex = this.#boardTasks.findIndex(t => t.id === insertPosition.elementId);
+    if (targetIndex !== -1) {
+      this.#boardTasks.splice(targetIndex, 0, task);
+    } else {
+      this.#boardTasks.push(task);
+    }
+  } else {
+    this.#boardTasks.push(task);
+  }
+
+  this._notifyObservers();
+}
+
 }

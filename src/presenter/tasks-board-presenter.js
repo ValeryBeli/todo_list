@@ -1,14 +1,17 @@
-import { AbstractComponent } from '../framework/view/abstract-component.js';
+import Tasks from '../view/tasks.js';
 import TaskList from '../view/task-list.js';
 import Task from '../view/task.js';
 import EmptyTaskComponent from '../view/empty-task-component.js';
 import ClearBasketButton from '../view/clear-basket-button.js';
 import { render } from '../framework/render.js';
-import { Status } from '../const.js';
+import { Status, StatusTitle } from '../const.js';
 
 export default class TasksBoardPresenter {
   #boardContainer = null;
   #taskModel = null;
+
+  #tasksBoardComponent = new Tasks();
+
   #boardTasks = [];
 
   constructor({ boardContainer, taskModel }) {
@@ -38,18 +41,20 @@ export default class TasksBoardPresenter {
   }
 
   #renderBoard() {
-    Object.values(Status).forEach((status) => {
-      this.#renderTasksList(status);
-    });
+    render(this.#tasksBoardComponent, this.#boardContainer);
+
+    for (const status of Object.values(Status)) {
+      this.#renderTasksList(status, this.#tasksBoardComponent.element);
+    }
   }
 
-  #renderTasksList(status) {
-    const taskList = new TaskList(status);
-    render(taskList, this.#boardContainer);
-    
+  #renderTasksList(status, container) {
+    const taskList = new TaskList(status, StatusTitle[status], this.#handleTaskDrop.bind(this));
+    render(taskList, container);
+
     const tasks = this.#taskModel.getTasksByStatus(status);
     const taskListContainer = taskList.element.querySelector('.task_list');
-    
+
     if (tasks.length === 0) {
       this.#renderEmptyTask(taskListContainer);
     } else {
@@ -82,11 +87,15 @@ export default class TasksBoardPresenter {
   }
 
   #clearBoard() {
-    this.#boardContainer.innerHTML = '';
+    this.#tasksBoardComponent.element.innerHTML = '';
   }
 
   #handleModelChange() {
     this.#clearBoard();
     this.#renderBoard();
+  }
+
+  #handleTaskDrop(taskId, newStatus, insertPosition = null) {
+    this.#taskModel.updateTaskStatus(taskId, newStatus, insertPosition);
   }
 }
