@@ -90,10 +90,11 @@ export default class TasksBoardPresenter {
     this.#tasksBoardComponent.element.innerHTML = '';
   }
 
-  #handleModelChange() {
+  #handleModelChange = (event, payload) => {
+    if (event === 'INIT') return; 
     this.#clearBoard();
     this.#renderBoard();
-  }
+  };
 
   #handleTaskDrop(taskId, newStatus, insertPosition = null) {
     this.#taskModel.updateTaskStatus(taskId, newStatus, insertPosition);
